@@ -22,9 +22,11 @@ desktop needs `[trusted=yes]`; Sileo and Zebra accept unsigned repositories.
    `packages/<package id>/changelog.md`, and update `package.json` there if
    what the package does or supports changed.
 3. `npm run build`, then check `dist/Packages` and the package's depiction.
-4. Commit, push to main, and run `npm run deploy` (Wrangler, signed in to
-   Cloudflare). Pushing alone deploys only once Workers Builds is connected to
-   this repository.
+4. Commit and push to main. Cloudflare Workers Builds runs `npm run build`,
+   then `npx wrangler deploy`; other branches get a preview build.
+
+For Native 3D Touch, `scripts/publish-apt.sh vX.Y.Z` in restore-3d-touch does
+steps 1, 2, and 4 for a tagged release.
 
 A new package also needs `packages/<package id>/package.json` (a summary, an
 icon, and a tint are required; description, compatibility, devices, testing,
