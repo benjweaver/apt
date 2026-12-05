@@ -1,0 +1,16 @@
+// Cloudflare Workers config: a static-assets Worker with no script of its own.
+// Cloudflare builds on every push to main: `npm run build`, then
+// `npx wrangler deploy`, which uploads dist/ and serves it at apt.benjweaver.dev.
+// Headers for the index files and packages live in public/_headers.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "benjweaver-apt",
+  "compatibility_date": "2026-09-25",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none",
+  },
+  "routes": [{ "pattern": "apt.benjweaver.dev", "custom_domain": true }],
+  "previews": {},
+}

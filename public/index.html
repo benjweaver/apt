@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ben Weaver's repo</title>
+    <meta name="description" content="A package repository for Ben Weaver's jailbreak tweaks." />
+    <link rel="icon" href="/CydiaIcon.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f7f4;
+        --ink: #1b241e;
+        --muted: #4a5a4f;
+        --accent: #1f6b3a;
+        --card: #ffffff;
+        --line: #d5ddd6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1a14;
+          --ink: #e8efe9;
+          --muted: #a9b8ad;
+          --accent: #86c79a;
+          --card: #1a2e22;
+          --line: #2c4535;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'Helvetica Neue',
+          Helvetica,
+          Arial,
+          sans-serif;
+      }
+      main {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 3rem 1rem;
+      }
+      header {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      header img {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.6rem;
+      }
+      p,
+      li {
+        color: var(--muted);
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        display: block;
+        padding: 0.75rem 1rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--ink);
+        font:
+          15px Menlo,
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0;
+      }
+      .buttons a {
+        padding: 0.6rem 1rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .package {
+        padding: 1rem;
+        margin: 0.75rem 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .package h3 {
+        margin: 0;
+        font-size: 1.05rem;
+      }
+      .package p {
+        margin: 0.25rem 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/CydiaIcon.png" alt="" />
+        <div>
+          <h1>Ben Weaver's repo</h1>
+          <p style="margin: 0">Jailbreak tweaks, free software under the GPL.</p>
+        </div>
+      </header>
+
+      <h2>Add it</h2>
+      <p>On a jailbroken iPhone, open one of these, or add this address to your package manager:</p>
+      <div class="buttons">
+        <a href="sileo://source/https://apt.benjweaver.dev/">Add to Sileo</a>
+        <a href="zbra://sources/add/https://apt.benjweaver.dev/">Add to Zebra</a>
+      </div>
+      <code>https://apt.benjweaver.dev/</code>
+
+      <h2>Packages</h2>
+      <!-- packages -->
+
+      <p>
+        Source and issues for each tweak are on
+        <a href="https://github.com/benjweaver">GitHub</a>. More about them at
+        <a href="https://benjweaver.dev">benjweaver.dev</a>.
+      </p>
+    </main>
+  </body>
+</html>

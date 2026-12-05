@@ -1,0 +1,21 @@
+# Package managers fetch the index files fresh on every refresh, so they stay
+# uncached at the edge for longer than a minute; a released .deb never changes.
+/Release
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=60
+/Packages
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=60
+/Packages.gz
+  Content-Type: application/gzip
+  Cache-Control: public, max-age=60
+/Packages.zst
+  Content-Type: application/zstd
+  Cache-Control: public, max-age=60
+/debs/*
+  Content-Type: application/vnd.debian.binary-package
+  Cache-Control: public, max-age=31536000, immutable
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'none'; img-src 'self' https://benjweaver.dev; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
