@@ -18,15 +18,31 @@ desktop needs `[trusted=yes]`; Sileo and Zebra accept unsigned repositories.
 
 1. Copy the released `.deb` into `debs/`, exactly as attached to the GitHub
    release, and keep earlier versions there so people can downgrade.
-2. For a new package, add its icon and depiction page to `packages.json`.
-3. `npm run build`, then check `dist/Packages`.
-4. Commit and push to main. Cloudflare runs `npm run build` and
-   `npx wrangler deploy`.
+2. Copy the release's section from the project's `CHANGELOG.md` into
+   `packages/<package id>/changelog.md`, and update `package.json` there if
+   what the package does or supports changed.
+3. `npm run build`, then check `dist/Packages` and the package's depiction.
+4. Commit, push to main, and run `npm run deploy` (Wrangler, signed in to
+   Cloudflare). Pushing alone deploys only once Workers Builds is connected to
+   this repository.
 
-## Working on it
+A new package also needs `packages/<package id>/package.json` (summary,
+description, compatibility, devices, testing, project and source links, icon,
+tint, and screenshots), its icon in `public/icons/`, and any screenshots in
+`public/screenshots/`. The build fails if a package has no folder.
 
-Needs Node 24 or later. `npm run build` writes `dist/`: the landing page,
-`Packages` (plain, gzip, and zstd), `Release` with each index's hashes, and the
-packages themselves. Control fields come from each `.deb`; nothing in the index
-is written by hand. `npm run preview` serves the result through Wrangler, with
-the headers in `public/_headers`.
+## What it builds
+
+Needs Node 24 or later. `npm run build` writes `dist/`:
+
+- `Packages` (plain, gzip, and zstd) and `Release` with each index's hashes.
+  Control fields come from each `.deb`; the build adds `Icon`, `Depiction`, and
+  `SileoDepiction`, and leaves out `License`.
+- The landing page, drawn to match benjweaver.dev, with Add to Sileo and Add to
+  Zebra links and every package, linked to its project page.
+- For each package, a web depiction at `depictions/<id>/` (for Cydia, Zebra, and
+  browsers) and a native depiction at `depictions/<id>/sileo.json` (for Sileo and
+  Zebra), both with details, screenshots, and the changelog.
+
+`scripts/pages.mjs` draws the pages. `npm run preview` serves the result through
+Wrangler, with the headers in `public/_headers`.

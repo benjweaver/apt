@@ -1,0 +1,17 @@
+{
+  "summary": "Brings back pressure-based 3D Touch on iPhones that have the hardware, from Peek and Pop to Home Screen quick actions, using Apple’s own force drivers.",
+  "description": "Apple replaced 3D Touch with Haptic Touch, a long press, but on the iPhones with a pressure sensor the hardware still works: UIKit still reports real pressure, and still carries the force-press drivers it used for Peek and Pop. Native 3D Touch reconnects the two, so a firm press does what it used to and a long light hold doesn’t stand in for it.\n\n- **Peek and Pop** in Safari and in apps that use UIKit’s own previews, with the native haptic.\n- **Home Screen quick actions** on a firm press.\n- **The keyboard trackpad** on a firm press on the keyboard.\n- **Control Center, the Lock Screen, and notifications** on the controls tested so far.\n- **Settings** with a switch for each feature, apps to leave alone, and a Test 3D Touch page to set Light, Medium, or Firm sensitivity and feel the difference.\n\nIt never guesses pressure from how long you touch, and it stays stock on any iPhone, iOS version, or feature it can’t confirm.",
+  "compatibility": "iOS 15 to 18, rootless",
+  "devices": "iPhone 6s, 7, and 8, their Plus models, and iPhone X, XS, and XS Max",
+  "tested": "iPhone XS Max on iOS 18.7, Dopamine and ElleKit. Other combinations are experimental.",
+  "project": "https://benjweaver.dev/projects/native-3d-touch",
+  "source": "https://github.com/benjweaver/restore-3d-touch",
+  "icon": "icons/org.restore3dtouch.native.png",
+  "tint": "#4a93ff",
+  "screenshots": [
+    {
+      "file": "screenshots/native-3d-touch-quick-actions.png",
+      "alt": "Safari's Home Screen quick actions, opened with a firm press on an iPhone XS Max: Remove App, Require Passcode, Edit Home Screen, Show Reading List, Show Bookmarks, New Private Tab, and New Tab."
+    }
+  ]
+}
