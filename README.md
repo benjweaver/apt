@@ -1,6 +1,6 @@
 # apt.benjweaver.dev
 
-My package repository for jailbroken iOS devices, at <https://apt.benjweaver.dev/>.
+A package repository for jailbroken iOS devices, at <https://apt.benjweaver.dev/>.
 Add that address to Sileo, Zebra, or another APT-based package manager on a
 jailbroken iPhone, or open the page on the phone for one-tap links.
 

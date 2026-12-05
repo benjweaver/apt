@@ -149,7 +149,7 @@ Codename: ios
 Date: ${new Date().toUTCString()}
 Architectures: iphoneos-arm64 iphoneos-arm
 Components: main
-Description: Ben Weaver's repo for jailbroken iOS devices.
+Description: A repo for jailbroken iOS devices.
 MD5Sum:
 ${sums('md5')}
 SHA1:

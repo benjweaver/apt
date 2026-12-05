@@ -224,7 +224,7 @@ ${avatar}
 <h1>Ben Weaver's repo</h1>
 </div>
 </header>
-<p class="lede">My repo for jailbroken iOS devices.</p>
+<p class="lede">A repo for jailbroken iOS devices.</p>
 <ul class="actions">
 <li><a href="sileo://source/${base}/">${icon('download')}Add to Sileo</a></li>
 <li><a href="zbra://sources/add/${base}/">${icon('download')}Add to Zebra</a></li>
