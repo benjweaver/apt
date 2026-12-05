@@ -109,7 +109,7 @@ for (const file of (await readdir(debsDir)).filter((f) => f.endsWith('.deb')).so
   const { info } = await packageInfo(get('Package'))
   const added = [
     ['Icon', `${base}/${info.icon}`],
-    ['Depiction', `${base}/depictions/${get('Package')}/`],
+    ['Depiction', `${base}/depictions/${get('Package')}`],
     ['SileoDepiction', `${base}/depictions/${get('Package')}/sileo.json`],
   ].filter(([k]) => !get(k))
   await writeFile(new URL(`debs/${file}`, dist), deb)
@@ -149,7 +149,7 @@ Codename: ios
 Date: ${new Date().toUTCString()}
 Architectures: iphoneos-arm64 iphoneos-arm
 Components: main
-Description: Jailbreak tweaks by Ben Weaver.
+Description: Ben Weaver's repo for jailbroken iOS devices.
 MD5Sum:
 ${sums('md5')}
 SHA1:

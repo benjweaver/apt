@@ -1,6 +1,6 @@
 # apt.benjweaver.dev
 
-The package repository for my jailbreak tweaks, at <https://apt.benjweaver.dev/>.
+My package repository for jailbroken iOS devices, at <https://apt.benjweaver.dev/>.
 Add that address to Sileo, Zebra, or another APT-based package manager on a
 jailbroken iPhone, or open the page on the phone for one-tap links.
 
@@ -26,9 +26,10 @@ desktop needs `[trusted=yes]`; Sileo and Zebra accept unsigned repositories.
    Cloudflare). Pushing alone deploys only once Workers Builds is connected to
    this repository.
 
-A new package also needs `packages/<package id>/package.json` (summary,
-description, compatibility, devices, testing, project and source links, icon,
-tint, and screenshots), its icon in `public/icons/`, and any screenshots in
+A new package also needs `packages/<package id>/package.json` (a summary, an
+icon, and a tint are required; description, compatibility, devices, testing,
+project and source links, and screenshots are optional, so a friend's package
+or one without public source fits too), its icon in `public/icons/`, and any screenshots in
 `public/screenshots/`. The build fails if a package has no folder.
 
 ## What it builds

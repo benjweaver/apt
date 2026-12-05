@@ -165,11 +165,36 @@ function layout({ title, description, body, back }) {
 ${body}
 </main>
 <footer>
-<p>Made by <a href="${site}">Ben Weaver</a>. Packages here are built from the source on <a href="https://github.com/benjweaver">GitHub</a>; this repository's own source is at <a href="https://github.com/benjweaver/apt">benjweaver/apt</a>.</p>
+<p>Hosted by <a href="${site}">Ben Weaver</a>. The repo's own source is at <a href="https://github.com/benjweaver/apt">benjweaver/apt</a>.</p>
 </footer>
 </body>
 </html>
 `
+}
+
+// What a package may link to: its project page and its source, either optional,
+// so a friend's package or one without public source fits too.
+function packageLinks(info) {
+  return [
+    info.project && ['Project page', info.project],
+    info.source && [/github\.com/.test(info.source) ? 'Source on GitHub' : 'Source', info.source],
+  ].filter(Boolean)
+}
+
+function linkList(info, className) {
+  const links = packageLinks(info)
+  if (links.length === 0) return ''
+  return `<ul class="${className}">${links
+    .map(
+      ([title, url]) =>
+        `<li><a href="${escape(url)}">${icon(title.startsWith('Source on GitHub') ? 'github' : 'arrow')}${escape(title)}</a></li>`,
+    )
+    .join('')}</ul>`
+}
+
+function compatibilityLine(info) {
+  const parts = [info.compatibility, info.devices].filter(Boolean)
+  return parts.length ? `<p>${parts.map((p) => escape(p)).join('. ')}.</p>` : ''
 }
 
 /** The landing page: how to add the repository, and every package in it. */
@@ -179,13 +204,10 @@ export function landingPage(packages) {
       ({ control, info }) => `<article class="package">
 <img src="/${escape(info.icon)}" alt="" width="40" height="40">
 <div>
-<h3><a href="/depictions/${escape(control.Package)}/">${escape(control.Name)}</a> <span class="version">${escape(control.Version)}</span></h3>
+<h3><a href="/depictions/${escape(control.Package)}">${escape(control.Name)}</a> <span class="version">${escape(control.Version)}</span></h3>
 <p>${escape(info.summary)}</p>
-<p>${escape(info.compatibility)}. ${escape(info.devices)}.</p>
-<ul class="links">
-<li><a href="${escape(info.project)}">${icon('arrow')}Project page</a></li>
-<li><a href="${escape(info.source)}">${icon('github')}Source</a></li>
-</ul>
+${compatibilityLine(info)}
+${linkList(info, 'links')}
 </div>
 </article>`,
     )
@@ -202,7 +224,7 @@ ${avatar}
 <h1>Ben Weaver's repo</h1>
 </div>
 </header>
-<p class="lede">Jailbreak tweaks I've written. Add the repo on a jailbroken iPhone, then install from it.</p>
+<p class="lede">My repo for jailbroken iOS devices.</p>
 <ul class="actions">
 <li><a href="sileo://source/${base}/">${icon('download')}Add to Sileo</a></li>
 <li><a href="zbra://sources/add/${base}/">${icon('download')}Add to Zebra</a></li>
@@ -269,22 +291,21 @@ export function depictionPage({ control, info, versions, changelog }) {
 </div>
 </header>
 <p class="lede">${escape(info.summary)}</p>
-<ul class="actions">
-<li><a href="${escape(info.project)}">${icon('arrow')}Project page</a></li>
-<li><a href="${escape(info.source)}">${icon('github')}Source on GitHub</a></li>
-</ul>
-<div class="prose">${markdown(info.description)}</div>
+${linkList(info, 'actions')}
+${info.description ? `<div class="prose">${markdown(info.description)}</div>` : ''}
 <h2>Details</h2>
-<dl class="facts">${facts.map(([k, v]) => `<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`).join('')}</dl>
+<dl class="facts">${facts
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`)
+      .join('')}</dl>
 ${shots}
-<h2>Changelog</h2>
-${changes}`,
+${changes ? `<h2>Changelog</h2>\n${changes}` : ''}`,
   })
 }
 
 /** A package's native depiction, in the format Sileo and Zebra read. */
 export function sileoDepiction({ control, info, versions, changelog }) {
-  const row = (title, text) => ({ class: 'DepictionTableTextView', title, text })
+  const row = (title, text) => (text ? [{ class: 'DepictionTableTextView', title, text }] : [])
   const button = (title, url) => ({
     class: 'DepictionTableButtonView',
     title,
@@ -292,8 +313,12 @@ export function sileoDepiction({ control, info, versions, changelog }) {
     openExternal: true,
   })
   const details = [
-    { class: 'DepictionMarkdownView', markdown: info.description, useSpacing: true },
-    { class: 'DepictionSeparatorView' },
+    ...(info.description
+      ? [
+          { class: 'DepictionMarkdownView', markdown: info.description, useSpacing: true },
+          { class: 'DepictionSeparatorView' },
+        ]
+      : []),
     ...(info.screenshots?.length
       ? [
           {
@@ -309,16 +334,15 @@ export function sileoDepiction({ control, info, versions, changelog }) {
         ]
       : []),
     { class: 'DepictionHeaderView', title: 'Details', useBottomMargin: true },
-    row('Version', control.Version),
-    row('Compatible', info.compatibility),
-    row('Devices', info.devices),
-    row('Tested on', info.tested),
-    row('Needs', dependencies(control.Depends)),
-    row('Developer', control.Author),
-    row('Versions here', versions.join(', ')),
+    ...row('Version', control.Version),
+    ...row('Compatible', info.compatibility),
+    ...row('Devices', info.devices),
+    ...row('Tested on', info.tested),
+    ...row('Needs', dependencies(control.Depends)),
+    ...row('Developer', control.Author),
+    ...row('Versions here', versions.join(', ')),
     { class: 'DepictionSeparatorView' },
-    button('Project page', info.project),
-    button('Source on GitHub', info.source),
+    ...packageLinks(info).map(([title, url]) => button(title, url)),
     button("Ben Weaver's repo", `${base}/`),
   ]
   const changes = changelog.flatMap((entry) => [
@@ -336,7 +360,9 @@ export function sileoDepiction({ control, info, versions, changelog }) {
     tintColor: info.tint,
     tabs: [
       { tabname: 'Details', class: 'DepictionStackView', views: details },
-      { tabname: 'Changelog', class: 'DepictionStackView', views: changes },
+      ...(changes.length
+        ? [{ tabname: 'Changelog', class: 'DepictionStackView', views: changes }]
+        : []),
     ],
   }
 }
