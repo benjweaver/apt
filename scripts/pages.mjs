@@ -113,6 +113,12 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .scene::after { content: ''; position: absolute; inset: auto 0 0; z-index: -1; height: 3rem; background: linear-gradient(to bottom, transparent, var(--bg)); }
 @media (prefers-color-scheme: dark) { .scene { background-image: url(/scenery/night.webp); } }
 .scene + main > :first-child { margin-top: 0; }
+/* A package's own header art, as Sileo shows it at the top of the depiction. */
+.banner { aspect-ratio: 1290 / 806; max-height: 22rem; width: 100%; background: #1c1c1e center / cover no-repeat; }
+.banner .top { width: 100%; max-width: 44rem; margin-inline: auto; padding: 1rem 1.25rem 0; }
+.banner .top a { color: #e8efe4; }
+.banner .top a:hover { color: #ffffff; }
+.hero { width: 100%; max-width: 44rem; margin-inline: auto; padding-inline: 1.25rem; }
 .top { display: block; }
 .top a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--muted); font-size: 0.9375rem; text-decoration: none; }
 .top a:hover { color: var(--accent); }
@@ -153,7 +159,7 @@ footer a { color: var(--muted); }
 
 const avatar = `<picture><source srcset="/avatar-dark.svg" media="(prefers-color-scheme: dark)"><img src="/avatar-light.svg" alt="Ben Weaver's logo"></picture>`
 
-function layout({ title, description, hero, body, back }) {
+function layout({ title, description, hero, body, back, banner }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -168,12 +174,21 @@ function layout({ title, description, hero, body, back }) {
 <style>${css}</style>
 </head>
 <body>
-<div class="scene">
+${
+  banner
+    ? `<div class="banner" style="background-image: url('/${escape(banner)}')">
+<nav class="top" aria-label="Back"><a href="${back.href}">${icon('back')}${escape(back.label)}</a></nav>
+</div>
+<div class="hero">
+${hero}
+</div>`
+    : `<div class="scene">
 <nav class="top" aria-label="Back"><a href="${back.href}">${icon('back')}${escape(back.label)}</a></nav>
 <div>
 ${hero}
 </div>
-</div>
+</div>`
+}
 <main>
 ${body}
 </main>
@@ -306,6 +321,7 @@ export function depictionPage({ control, info, versions, changelog }) {
     title: `${control.Name} · Ben Weaver's repo`,
     description: info.summary,
     back: { href: '/', label: "Ben Weaver's repo" },
+    banner: info.header,
     hero: `<header>
 <img src="/${escape(info.icon)}" alt="" width="64" height="64">
 <div>
@@ -393,7 +409,7 @@ export function sileoDepiction({ control, info, versions, changelog }) {
   return {
     minVersion: '0.1',
     class: 'DepictionTabView',
-    headerImage: `${base}/scenery/header.jpg`,
+    ...(info.header ? { headerImage: `${base}/${info.header}` } : {}),
     tintColor: info.tint,
     tabs: [
       { tabname: 'Details', class: 'DepictionStackView', views: details },

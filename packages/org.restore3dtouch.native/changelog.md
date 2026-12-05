@@ -109,4 +109,3 @@ Version 0.1.3 was never released; its changes ship here.
   from live interaction views, preventing an early SpringBoard launch assertion.
 - Make an explicitly supplied rollback package take precedence over the currently
   installed archive during same-version development replacements.
-

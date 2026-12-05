@@ -29,9 +29,9 @@ For Native 3D Touch, `scripts/publish-apt.sh vX.Y.Z` in restore-3d-touch does
 steps 1, 2, and 4 for a tagged release.
 
 A new package also needs `packages/<package id>/package.json` (a summary, an
-icon, and a tint are required; description, compatibility, devices, testing,
-limitations, known issues, project, source, and issue links, and screenshots
-are optional, so a friend's package
+icon, and a tint are required; a header, a banner, description,
+compatibility, devices, testing, limitations, known issues, project, source,
+and issue links, and screenshots are optional, so a friend's package
 or one without public source fits too), its icon in `public/icons/`, and any screenshots in
 `public/screenshots/`. The build fails if a package has no folder.
 
@@ -49,10 +49,12 @@ Needs Node 24 or later. `npm run build` writes `dist/`:
   Zebra), both with details, screenshots, and the changelog.
 
 It also writes `sileo-featured.json`, the banners on the repo's Featured page in
-Sileo, and every page has the scene from benjweaver.dev behind its header.
+Sileo.
 
-`scripts/pages.mjs` draws the pages. The scene's images in `public/scenery/`
-(day and night backdrops, Sileo's depiction header, and the Featured banner)
-are captured from the site itself by `scripts/make-scenery.mjs`; run it with a
-built copy of the site after the scene changes there. `npm run preview` serves the result through
+The landing page has the scene from benjweaver.dev behind its header, captured
+from the site itself into `public/scenery/` by `scripts/make-scenery.mjs`; run
+it with a built copy of the site after the scene changes there. A package's
+depictions, on the web and in Sileo, use the package's own art instead: its
+header and banner, drawn from its icon by `scripts/make-package-art.mjs` into
+`public/art/<package id>/`. `npm run preview` serves the result through
 Wrangler, with the headers in `public/_headers`.

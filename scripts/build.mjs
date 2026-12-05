@@ -111,7 +111,7 @@ for (const file of (await readdir(debsDir)).filter((f) => f.endsWith('.deb')).so
     ['Icon', `${base}/${info.icon}`],
     ['Depiction', `${base}/depictions/${get('Package')}`],
     ['SileoDepiction', `${base}/depictions/${get('Package')}/sileo.json`],
-    ['Header', `${base}/scenery/header.jpg`],
+    ...(info.header ? [['Header', `${base}/${info.header}`]] : []),
   ].filter(([k]) => !get(k))
   await writeFile(new URL(`debs/${file}`, dist), deb)
   stanzas.push(
@@ -194,12 +194,14 @@ const featured = {
   class: 'FeaturedBannersView',
   itemSize: '{263, 148}',
   itemCornerRadius: 10,
-  banners: packages.map(({ control }) => ({
-    url: `${base}/scenery/banner.jpg`,
-    title: control.Name,
-    package: control.Package,
-    hideShadow: false,
-  })),
+  banners: packages
+    .filter(({ info }) => info.banner)
+    .map(({ control, info }) => ({
+      url: `${base}/${info.banner}`,
+      title: control.Name,
+      package: control.Package,
+      hideShadow: false,
+    })),
 }
 await writeFile(new URL('sileo-featured.json', dist), `${JSON.stringify(featured, null, 2)}\n`)
 

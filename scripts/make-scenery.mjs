@@ -1,7 +1,6 @@
 // Renders the scene behind benjweaver.dev's project pages (the sky, the
-// mountains and the lake, and the forest) into images for this repository:
-// day and night backdrops for the pages here, and the header image Sileo shows
-// at the top of each depiction. It captures the site's own drawing, so the
+// mountains and the lake, and the forest) into the day and night backdrops
+// behind the landing page here. It captures the site's own drawing, so the
 // two stay one place, and it draws the clear-weather scene with the moon the
 // site shows when its Worker hasn't set one.
 //
@@ -119,9 +118,8 @@ const cdp = (method, params) => send(method, params, sessionId)
 await cdp('Page.enable')
 
 /** One capture of the backdrop: its colour scheme, the window's width in CSS
- * pixels, the pixel ratio, the image format, and optionally a width-to-height
- * ratio to crop it to from the bottom. */
-async function capture({ scheme, width, scale, format, quality, aspect }) {
+ * pixels, the pixel ratio, and the image format. */
+async function capture({ scheme, width, scale, format, quality }) {
   await cdp('Emulation.setDeviceMetricsOverride', {
     width,
     height: 900,
@@ -151,10 +149,7 @@ async function capture({ scheme, width, scale, format, quality, aspect }) {
     })`,
     awaitPromise: true,
   })
-  const box = JSON.parse(result.value)
-  // A wider shape keeps the bottom of the scene, the mountains and the forest.
-  const height = aspect ? Math.min(box.height, box.width / aspect) : box.height
-  const clip = { ...box, y: box.y + box.height - height, height, scale: 1 }
+  const clip = { ...JSON.parse(result.value), scale: 1 }
   const { data } = await cdp('Page.captureScreenshot', {
     format,
     quality,
@@ -166,29 +161,9 @@ async function capture({ scheme, width, scale, format, quality, aspect }) {
 
 await mkdir(out, { recursive: true })
 const shots = [
-  // Behind the pages here: day in light mode, night in dark mode.
+  // Behind the landing page: day in light mode, night in dark mode.
   { file: 'day.webp', scheme: 'light', width: 1600, scale: 1, format: 'webp', quality: 82 },
   { file: 'night.webp', scheme: 'dark', width: 1600, scale: 1, format: 'webp', quality: 82 },
-  // Sileo's header image at the top of a depiction, and the banner on the
-  // repo's Featured page: the night scene, at a phone's width.
-  {
-    file: 'header.jpg',
-    scheme: 'dark',
-    width: 430,
-    scale: 3,
-    format: 'jpeg',
-    quality: 85,
-    aspect: 1.6,
-  },
-  {
-    file: 'banner.jpg',
-    scheme: 'dark',
-    width: 430,
-    scale: 2,
-    format: 'jpeg',
-    quality: 85,
-    aspect: 263 / 148,
-  },
 ]
 try {
   for (const { file, ...options } of shots) {
