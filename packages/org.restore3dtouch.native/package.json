@@ -24,6 +24,26 @@
     {
       "file": "screenshots/native-3d-touch-quick-actions.png",
       "alt": "Safari's Home Screen quick actions, opened with a firm press on an iPhone XS Max: Remove App, Require Passcode, Edit Home Screen, Show Reading List, Show Bookmarks, New Private Tab, and New Tab."
+    },
+    {
+      "file": "screenshots/native-3d-touch-peek.png",
+      "alt": "A Peek on the Test 3D Touch page: a light press lifts the landscape image over the blurred page."
+    },
+    {
+      "file": "screenshots/native-3d-touch-pop.png",
+      "alt": "A Pop on the Test 3D Touch page: a harder press opens the landscape image full screen, with a Done button."
+    },
+    {
+      "file": "screenshots/native-3d-touch-settings.png",
+      "alt": "Native 3D Touch's settings: Enable 3D Touch on, Light, Medium, and Firm sensitivity with Medium chosen, Allow Touch and Hold off, and links to Test 3D Touch, Features, Excluded Apps, and Advanced."
+    },
+    {
+      "file": "screenshots/native-3d-touch-test-page.png",
+      "alt": "The Test 3D Touch page: the sensitivity control, a landscape image to Peek and Pop, and a Press Here pad with force and maximum readouts."
+    },
+    {
+      "file": "screenshots/native-3d-touch-features.png",
+      "alt": "The Features page: switches for Menus and Previews, Keyboard Trackpad, Home Screen, Control Center, Notifications, and Lock Screen, all on."
     }
   ]
 }
