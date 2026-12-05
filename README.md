@@ -28,7 +28,8 @@ desktop needs `[trusted=yes]`; Sileo and Zebra accept unsigned repositories.
 
 A new package also needs `packages/<package id>/package.json` (a summary, an
 icon, and a tint are required; description, compatibility, devices, testing,
-project and source links, and screenshots are optional, so a friend's package
+limitations, known issues, project, source, and issue links, and screenshots
+are optional, so a friend's package
 or one without public source fits too), its icon in `public/icons/`, and any screenshots in
 `public/screenshots/`. The build fails if a package has no folder.
 
@@ -45,5 +46,11 @@ Needs Node 24 or later. `npm run build` writes `dist/`:
   browsers) and a native depiction at `depictions/<id>/sileo.json` (for Sileo and
   Zebra), both with details, screenshots, and the changelog.
 
-`scripts/pages.mjs` draws the pages. `npm run preview` serves the result through
+It also writes `sileo-featured.json`, the banners on the repo's Featured page in
+Sileo, and every page has the scene from benjweaver.dev behind its header.
+
+`scripts/pages.mjs` draws the pages. The scene's images in `public/scenery/`
+(day and night backdrops, Sileo's depiction header, and the Featured banner)
+are captured from the site itself by `scripts/make-scenery.mjs`; run it with a
+built copy of the site after the scene changes there. `npm run preview` serves the result through
 Wrangler, with the headers in `public/_headers`.

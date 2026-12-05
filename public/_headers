@@ -12,6 +12,9 @@
 /Packages.zst
   Content-Type: application/zstd
   Cache-Control: public, max-age=60
+/sileo-featured.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
 /depictions/*/sileo.json
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=300

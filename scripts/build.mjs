@@ -111,6 +111,7 @@ for (const file of (await readdir(debsDir)).filter((f) => f.endsWith('.deb')).so
     ['Icon', `${base}/${info.icon}`],
     ['Depiction', `${base}/depictions/${get('Package')}`],
     ['SileoDepiction', `${base}/depictions/${get('Package')}/sileo.json`],
+    ['Header', `${base}/scenery/header.jpg`],
   ].filter(([k]) => !get(k))
   await writeFile(new URL(`debs/${file}`, dist), deb)
   stanzas.push(
@@ -187,6 +188,20 @@ for (const [id, entry] of [...byPackage].sort(([, a], [, b]) =>
   )
 }
 await writeFile(new URL('index.html', dist), landingPage(packages))
+
+// The banners on the repo's Featured page in Sileo, one for each package.
+const featured = {
+  class: 'FeaturedBannersView',
+  itemSize: '{263, 148}',
+  itemCornerRadius: 10,
+  banners: packages.map(({ control }) => ({
+    url: `${base}/scenery/banner.jpg`,
+    title: control.Name,
+    package: control.Package,
+    hideShadow: false,
+  })),
+}
+await writeFile(new URL('sileo-featured.json', dist), `${JSON.stringify(featured, null, 2)}\n`)
 
 /** Debian version order, enough for the versions here: epoch, then each run of
  * digits as a number and each run of other characters with `~` sorting first. */

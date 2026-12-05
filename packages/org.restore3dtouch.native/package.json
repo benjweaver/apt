@@ -4,8 +4,18 @@
   "compatibility": "iOS 15 to 18, rootless",
   "devices": "iPhone 6s, 7, and 8, their Plus models, and iPhone X, XS, and XS Max",
   "tested": "iPhone XS Max on iOS 18.7, Dopamine and ElleKit. Other combinations are experimental.",
+  "limitations": [
+    "**It can't add pressure to an iPhone without it.** The iPhone XR, the first iPhone SE, the iPhone 11 and later, and iPads have no 3D Touch hardware, and it stays off on them.",
+    "**Untested beyond one iPhone.** It's tested on an iPhone XS Max on iOS 18.7 with Dopamine and ElleKit. Other 3D Touch iPhones and iOS versions pass its checks but are experimental.",
+    "**Rootless only for now.** The release is for rootless jailbreaks on iOS 15 to 18. A rootful build for iOS 13 and later is in the source but hasn't been built or tested.",
+    "**Not every app.** An app that builds its own menus instead of using UIKit's previews won't get Peek and Pop."
+  ],
+  "knownIssues": [
+    "Rarely, dismissing a Pop on the Test 3D Touch page returns Settings to an unrelated page."
+  ],
   "project": "https://benjweaver.dev/projects/native-3d-touch",
   "source": "https://github.com/benjweaver/restore-3d-touch",
+  "issues": "https://github.com/benjweaver/restore-3d-touch/issues",
   "icon": "icons/org.restore3dtouch.native.png",
   "tint": "#4a93ff",
   "screenshots": [

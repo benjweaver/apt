@@ -26,14 +26,18 @@ const icon = (name) => {
   return `<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="${filled ? 'currentColor' : 'none'}" stroke="${filled ? 'none' : 'currentColor'}"${filled ? '' : ' stroke-width="2"'} stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"></path></svg>`
 }
 
+/** One line of Markdown: **bold**, `code`, and links. */
+function markdownInline(s) {
+  return escape(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+}
+
 /** Markdown as the changelogs and descriptions use it: ### headings,
  * paragraphs, "- " lists with wrapped lines, **bold**, `code`, and links. */
 export function markdown(text) {
-  const inline = (s) =>
-    escape(s)
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+  const inline = markdownInline
   const html = []
   let list = null
   let paragraph = null
@@ -98,14 +102,18 @@ const css = `
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
-main, .top, footer { width: 100%; max-width: 44rem; margin-inline: auto; padding-inline: 1.25rem; }
+.scene > *, main, footer { width: 100%; max-width: 44rem; margin-inline: auto; padding-inline: 1.25rem; }
 h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; }
 p { text-wrap: pretty; }
 a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 code { font-family: var(--mono); font-size: 0.9em; }
 .icon { flex: none; vertical-align: -0.125em; }
-.top { padding-top: 1rem; }
+.scene { position: relative; isolation: isolate; padding: 1rem 0 clamp(9rem, 24vw, 15rem); background: url(/scenery/day.webp) center bottom / cover no-repeat; }
+.scene::after { content: ''; position: absolute; inset: auto 0 0; z-index: -1; height: 3rem; background: linear-gradient(to bottom, transparent, var(--bg)); }
+@media (prefers-color-scheme: dark) { .scene { background-image: url(/scenery/night.webp); } }
+.scene + main > :first-child { margin-top: 0; }
+.top { display: block; }
 .top a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--muted); font-size: 0.9375rem; text-decoration: none; }
 .top a:hover { color: var(--accent); }
 header { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; margin: 1.25rem 0 1rem; }
@@ -145,7 +153,7 @@ footer a { color: var(--muted); }
 
 const avatar = `<picture><source srcset="/avatar-dark.svg" media="(prefers-color-scheme: dark)"><img src="/avatar-light.svg" alt="Ben Weaver's logo"></picture>`
 
-function layout({ title, description, body, back }) {
+function layout({ title, description, hero, body, back }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -160,7 +168,12 @@ function layout({ title, description, body, back }) {
 <style>${css}</style>
 </head>
 <body>
+<div class="scene">
 <nav class="top" aria-label="Back"><a href="${back.href}">${icon('back')}${escape(back.label)}</a></nav>
+<div>
+${hero}
+</div>
+</div>
 <main>
 ${body}
 </main>
@@ -214,10 +227,9 @@ ${linkList(info, 'links')}
     .join('\n')
   return layout({
     title: "Ben Weaver's repo",
-    description:
-      "A package repository for Ben Weaver's jailbreak tweaks, for Sileo, Zebra, and other package managers.",
+    description: 'A repo for jailbroken iOS devices, for Sileo, Zebra, and other package managers.',
     back: { href: site, label: 'Ben Weaver' },
-    body: `<header>
+    hero: `<header>
 ${avatar}
 <div>
 <p class="eyebrow">Package repository</p>
@@ -229,8 +241,8 @@ ${avatar}
 <li><a href="sileo://source/${base}/">${icon('download')}Add to Sileo</a></li>
 <li><a href="zbra://sources/add/${base}/">${icon('download')}Add to Zebra</a></li>
 <li><a href="${site}">${icon('arrow')}benjweaver.dev</a></li>
-</ul>
-<p>Or add this address in any APT-based package manager:</p>
+</ul>`,
+    body: `<p>Or add this address in any APT-based package manager:</p>
 <code class="address">${base}/</code>
 <h2>Packages</h2>
 ${cards}`,
@@ -256,17 +268,28 @@ function dependencies(depends = '') {
   return `${list.slice(0, -1).join(', ')}, and ${list.at(-1)}`
 }
 
-/** A package's web depiction, for Cydia, Zebra, and browsers. */
-export function depictionPage({ control, info, versions, changelog }) {
-  const facts = [
+/** The facts shown under Details, in both depictions; empty ones are left out. */
+function detailRows({ control, info, versions, changelog }) {
+  const size = Number(control['Installed-Size'])
+  return [
     ['Version', control.Version],
+    ['Released', changelog.find((entry) => entry.version === control.Version)?.date],
     ['Compatible', info.compatibility],
     ['Devices', info.devices],
     ['Tested on', info.tested],
     ['Needs', dependencies(control.Depends)],
     ['Developer', control.Author],
+    ['Size', size ? `${size.toLocaleString('en-US')} KB installed` : undefined],
+    ['Identifier', control.Package],
     ['Versions here', versions.join(', ')],
-  ]
+  ].filter(([, value]) => value)
+}
+
+/** A package's web depiction, for Cydia, Zebra, and browsers. */
+export function depictionPage({ control, info, versions, changelog }) {
+  const facts = detailRows({ control, info, versions, changelog })
+  const list = (items) =>
+    `<ul>${items.map((item) => `<li>${markdownInline(item)}</li>`).join('')}</ul>`
   const shots = info.screenshots?.length
     ? `<h2>Screenshots</h2>
 <div class="shots">${info.screenshots.map((s) => `<img src="/${escape(s.file)}" alt="${escape(s.alt)}" loading="lazy">`).join('')}</div>`
@@ -283,7 +306,7 @@ export function depictionPage({ control, info, versions, changelog }) {
     title: `${control.Name} · Ben Weaver's repo`,
     description: info.summary,
     back: { href: '/', label: "Ben Weaver's repo" },
-    body: `<header>
+    hero: `<header>
 <img src="/${escape(info.icon)}" alt="" width="64" height="64">
 <div>
 <p class="eyebrow">${escape(control.Section ?? 'Package')}</p>
@@ -291,14 +314,16 @@ export function depictionPage({ control, info, versions, changelog }) {
 </div>
 </header>
 <p class="lede">${escape(info.summary)}</p>
-${linkList(info, 'actions')}
-${info.description ? `<div class="prose">${markdown(info.description)}</div>` : ''}
+${linkList(info, 'actions')}`,
+    body: `${info.description ? `<div class="prose">${markdown(info.description)}</div>` : ''}
+${shots}
+${info.limitations?.length ? `<h2>What it can't do</h2>\n<div class="prose">${list(info.limitations)}</div>` : ''}
+${info.knownIssues?.length ? `<h2>Known issues</h2>\n<div class="prose">${list(info.knownIssues)}</div>` : ''}
 <h2>Details</h2>
 <dl class="facts">${facts
       .filter(([, v]) => v)
       .map(([k, v]) => `<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`)
       .join('')}</dl>
-${shots}
 ${changes ? `<h2>Changelog</h2>\n${changes}` : ''}`,
   })
 }
@@ -306,6 +331,18 @@ ${changes ? `<h2>Changelog</h2>\n${changes}` : ''}`,
 /** A package's native depiction, in the format Sileo and Zebra read. */
 export function sileoDepiction({ control, info, versions, changelog }) {
   const row = (title, text) => (text ? [{ class: 'DepictionTableTextView', title, text }] : [])
+  const section = (title, items) =>
+    items?.length
+      ? [
+          { class: 'DepictionHeaderView', title, useBottomMargin: false },
+          {
+            class: 'DepictionMarkdownView',
+            markdown: items.map((item) => `- ${item}`).join('\n'),
+            useSpacing: true,
+          },
+          { class: 'DepictionSeparatorView' },
+        ]
+      : []
   const button = (title, url) => ({
     class: 'DepictionTableButtonView',
     title,
@@ -333,16 +370,15 @@ export function sileoDepiction({ control, info, versions, changelog }) {
           { class: 'DepictionSeparatorView' },
         ]
       : []),
+    ...section("What it can't do", info.limitations),
+    ...section('Known issues', info.knownIssues),
     { class: 'DepictionHeaderView', title: 'Details', useBottomMargin: true },
-    ...row('Version', control.Version),
-    ...row('Compatible', info.compatibility),
-    ...row('Devices', info.devices),
-    ...row('Tested on', info.tested),
-    ...row('Needs', dependencies(control.Depends)),
-    ...row('Developer', control.Author),
-    ...row('Versions here', versions.join(', ')),
+    ...detailRows({ control, info, versions, changelog }).flatMap(([title, text]) =>
+      row(title, text),
+    ),
     { class: 'DepictionSeparatorView' },
     ...packageLinks(info).map(([title, url]) => button(title, url)),
+    ...(info.issues ? [button('Report an issue', info.issues)] : []),
     button("Ben Weaver's repo", `${base}/`),
   ]
   const changes = changelog.flatMap((entry) => [
@@ -357,6 +393,7 @@ export function sileoDepiction({ control, info, versions, changelog }) {
   return {
     minVersion: '0.1',
     class: 'DepictionTabView',
+    headerImage: `${base}/scenery/header.jpg`,
     tintColor: info.tint,
     tabs: [
       { tabname: 'Details', class: 'DepictionStackView', views: details },
