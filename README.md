@@ -10,9 +10,9 @@ desktop needs `[trusted=yes]`; Sileo and Zebra accept unsigned repositories.
 
 ## Packages
 
-| Package                     | Source                                                             |
-| --------------------------- | ------------------------------------------------------------------ |
-| `org.restore3dtouch.native` | [restore-3d-touch](https://github.com/benjweaver/restore-3d-touch) |
+| Package                        | Source                                                             |
+| ------------------------------ | ------------------------------------------------------------------ |
+| `dev.benjweaver.native3dtouch` | [restore-3d-touch](https://github.com/benjweaver/restore-3d-touch) |
 
 ## Adding a release
 

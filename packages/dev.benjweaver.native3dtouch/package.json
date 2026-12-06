@@ -16,9 +16,9 @@
   "project": "https://benjweaver.dev/projects/native-3d-touch",
   "source": "https://github.com/benjweaver/restore-3d-touch",
   "issues": "https://github.com/benjweaver/restore-3d-touch/issues",
-  "icon": "icons/org.restore3dtouch.native.png",
-  "header": "art/org.restore3dtouch.native/header.png",
-  "banner": "art/org.restore3dtouch.native/banner.png",
+  "icon": "icons/dev.benjweaver.native3dtouch.png",
+  "header": "art/dev.benjweaver.native3dtouch/header.png",
+  "banner": "art/dev.benjweaver.native3dtouch/banner.png",
   "tint": "#4a93ff",
   "screenshots": [
     {
