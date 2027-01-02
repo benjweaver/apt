@@ -1,3 +1,9 @@
+## 0.1.5 - 2027-01-02
+
+- **Foldable iPhones**: works on both displays, starts on the one in use, and puts the icons back when you fold or unfold the phone. Tested in the iOS 27.3 simulator only, because there is no jailbroken one to test on.
+- **Floating Dock on iPad and foldable iPhones**: its icons fall too. With **Include Dock Icons** off, that Dock is a floor, or a wall when it is at the side of the screen. Also tested in the simulator only.
+- **Landscape**: a status bar at the side of the screen no longer pushes the bottom of the play area away.
+
 ## 0.1.4 - 2026-12-15
 
 - **Smoother App Library physics**: tightened the drawer fill budget (~44% filled) with non-overlapping spawn placement and gentler initial impulses for generous open airspace, expanded solver capacity to 4096 contacts and 10 velocity iterations with capped Baumgarte bias and smoothed mass scaling, and isolated active-stage gestures so App Library pull-to-search or swipe gestures never interrupt icon drags.
